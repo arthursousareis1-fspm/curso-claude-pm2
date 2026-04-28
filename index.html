@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArenaCash — Jornada de 1ª Aplicação Guiada · Protótipo</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+<div class="proto-page">
+
+  <!-- ======================================================
+       TELA 1 — Home pós-cadastro
+       Usuário novo que ainda não fez o primeiro investimento.
+       Diagnóstico de ativação visível + CTA único para iniciar
+       a jornada guiada, eliminando a paralisia de 7 opções.
+  ======================================================= -->
+
+  <div>
+    <p class="screen-label">Tela 1 — Home</p>
+    <div class="device">
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <!-- Signal -->
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <rect x="0"  y="8" width="3" height="4" rx="1"/>
+            <rect x="4"  y="5" width="3" height="7" rx="1"/>
+            <rect x="8"  y="2" width="3" height="10" rx="1"/>
+            <rect x="12" y="0" width="3" height="12" rx="1" opacity=".35"/>
+          </svg>
+          <!-- WiFi -->
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+            <path d="M4.5 6.8A4.95 4.95 0 0 1 8 5.5c1.38 0 2.62.56 3.5 1.46" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M1.5 3.8A8.5 8.5 0 0 1 8 1.5c2.35 0 4.47.95 6 2.48" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <!-- Battery -->
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+            <rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="white" stroke-opacity=".35"/>
+            <rect x="2" y="2" width="15" height="8" rx="1.5"/>
+            <path d="M22 4.5v3a1.5 1.5 0 0 0 0-3Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav header -->
+      <div class="nav-header dark">
+        <div class="arenacash-logo">
+          <div class="logo-symbol"><span>A</span></div>
+          <span class="logo-wordmark">arenacash</span>
+        </div>
+        <span class="pa-badge">Product Arena</span>
+      </div>
+
+      <!-- Conteúdo rolável -->
+      <div class="screen-content">
+
+        <!-- Hero — saudação -->
+        <div class="home-hero">
+          <p class="home-greeting">Bom dia,</p>
+          <p class="home-name">Lucas 👋</p>
+        </div>
+
+        <!-- Alerta de ação -->
+        <div class="cta-alert">
+          <div class="cta-alert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <div class="cta-alert-content">
+            <p class="cta-alert-title">Você ainda não fez seu primeiro investimento</p>
+            <p class="cta-alert-body">Com a Selic a 15%, qualquer dia parado é dinheiro perdido. Leva menos de 5 minutos.</p>
+          </div>
+        </div>
+
+        <!-- Projeção de rendimento — hook de ativação -->
+        <div class="section-header">
+          <span class="section-title">Seu dinheiro pode render</span>
+        </div>
+
+        <div class="projection-card" style="margin: 0 var(--space-4) var(--space-4);">
+          <div class="projection-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+            <span class="projection-title">CDB DI 115% · se você investir R$ 500 hoje</span>
+          </div>
+          <div class="projection-rows">
+            <div class="projection-row">
+              <span class="projection-period">Em 3 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 518,75</span>
+                <span class="projection-gain">+R$ 18,75</span>
+              </div>
+            </div>
+            <div class="projection-divider"></div>
+            <div class="projection-row">
+              <span class="projection-period">Em 6 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 538,85</span>
+                <span class="projection-gain">+R$ 38,85</span>
+              </div>
+            </div>
+            <div class="projection-divider"></div>
+            <div class="projection-row">
+              <span class="projection-period">Em 12 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 586,50</span>
+                <span class="projection-gain">+R$ 86,50</span>
+              </div>
+            </div>
+          </div>
+          <a href="#" style="display:block; text-align:center; margin-top: var(--space-4); color: var(--brand-red); font-family: 'Inter',sans-serif; font-size:13px; font-weight:600; text-decoration:none;">Simular com outro valor →</a>
+        </div>
+
+        <!-- Seção de categorias -->
+        <div class="section-header">
+          <span class="section-title">Por onde começar?</span>
+          <span class="section-link">Ver tudo</span>
+        </div>
+
+        <div class="category-grid">
+
+          <!-- Card em destaque: Renda Fixa (caminho guiado) -->
+          <div class="category-card featured">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="featured-body">
+              <p class="category-name">Renda Fixa</p>
+              <p class="category-sub">Rendimento garantido · até 17,3% a.a.</p>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <!-- Tesouro -->
+          <div class="category-card">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+            </div>
+            <p class="category-name">Tesouro</p>
+            <p class="category-sub">Governo federal</p>
+          </div>
+
+          <!-- Ações -->
+          <div class="category-card">
+            <div class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </div>
+            <p class="category-name">Ações</p>
+            <p class="category-sub">Bolsa brasileira</p>
+          </div>
+
+        </div>
+
+        <!-- CTA principal -->
+        <a href="#" class="btn-primary">Começar a investir</a>
+        <a href="#" class="btn-text">Explorar todos os produtos</a>
+
+      </div><!-- /screen-content -->
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-tab active">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="nav-tab-label">Home</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span class="nav-tab-label">Investir</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span class="nav-tab-label">Carteira</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+          </svg>
+          <span class="nav-tab-label">Perfil</span>
+        </div>
+      </div>
+
+      <!-- PA watermark (obrigatório DS) -->
+      <div class="pa-watermark">
+        <span class="pa-logo-text">
+          <span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span>
+        </span>
+      </div>
+
+    </div><!-- /device -->
+  </div>
+
+
+  <!-- ======================================================
+       TELA 2 — Escolha guiada de produto
+       Fluxo simplificado: apenas renda fixa, 3 opções com
+       rentabilidade destacada e uma marcada como "Recomendado".
+       Elimina as 7 categorias sem contexto da home atual.
+  ======================================================= -->
+
+  <div>
+    <p class="screen-label">Tela 2 — Escolha Guiada de Produto</p>
+    <div class="device">
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span class="status-time">9:43</span>
+        <div class="status-icons">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <rect x="0" y="8" width="3" height="4" rx="1"/>
+            <rect x="4" y="5" width="3" height="7" rx="1"/>
+            <rect x="8" y="2" width="3" height="10" rx="1"/>
+            <rect x="12" y="0" width="3" height="12" rx="1" opacity=".35"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+            <path d="M4.5 6.8A4.95 4.95 0 0 1 8 5.5c1.38 0 2.62.56 3.5 1.46" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M1.5 3.8A8.5 8.5 0 0 1 8 1.5c2.35 0 4.47.95 6 2.48" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+            <rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="white" stroke-opacity=".35"/>
+            <rect x="2" y="2" width="15" height="8" rx="1.5"/>
+            <path d="M22 4.5v3a1.5 1.5 0 0 0 0-3Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav header -->
+      <div class="nav-header dark">
+        <div class="nav-back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </div>
+        <span class="nav-title" style="color:#FFFFFF">Seu 1º investimento</span>
+        <div class="nav-action"></div>
+      </div>
+
+      <div class="screen-content">
+
+        <!-- Hero do fluxo guiado -->
+        <div class="guide-hero">
+          <div class="guide-step">
+            <div class="guide-step-dot"></div>
+            <span>Passo 1 de 2 · Escolha o produto</span>
+          </div>
+          <h1 class="guide-title">Renda fixa:<br/>o melhor ponto de partida</h1>
+          <p class="guide-subtitle">Rendimento previsível, protegido pelo FGC até R$ 250 mil. Ideal para começar.</p>
+        </div>
+
+        <!-- Banner Selic -->
+        <div class="selic-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+          <p class="selic-text"><strong>Selic em 15% a.a.</strong> — maior nível em 8 anos. Renda fixa nunca foi tão vantajosa.</p>
+        </div>
+
+        <!-- Lista de produtos -->
+        <div class="products-list">
+
+          <!-- CDB — Recomendado -->
+          <div class="product-card recommended">
+            <div class="badge-recommended">Recomendado</div>
+            <div class="product-top">
+              <div>
+                <p class="product-name">CDB DI 115%</p>
+                <p class="product-issuer">Banco Inter · Liquidez diária</p>
+              </div>
+              <div class="product-rate">
+                <p class="product-rate-value">17,3%</p>
+                <p class="product-rate-label">a.a. bruto</p>
+              </div>
+            </div>
+            <div class="product-meta">
+              <span class="meta-tag">Liquidez diária</span>
+              <span class="meta-tag">FGC até R$250k</span>
+              <span class="meta-tag">IR regressivo</span>
+            </div>
+            <div class="product-cta">
+              <p class="product-min">A partir de <strong>R$ 100</strong></p>
+              <button class="btn-invest">Escolher</button>
+            </div>
+          </div>
+
+          <!-- Tesouro Selic -->
+          <div class="product-card">
+            <div class="product-top">
+              <div>
+                <p class="product-name">Tesouro Selic 2027</p>
+                <p class="product-issuer">Tesouro Nacional · Risco zero</p>
+              </div>
+              <div class="product-rate">
+                <p class="product-rate-value">15,1%</p>
+                <p class="product-rate-label">a.a. bruto</p>
+              </div>
+            </div>
+            <div class="product-meta">
+              <span class="meta-tag">Liquidez D+1</span>
+              <span class="meta-tag">Garantia federal</span>
+              <span class="meta-tag">IR regressivo</span>
+            </div>
+            <div class="product-cta">
+              <p class="product-min">A partir de <strong>R$ 1</strong></p>
+              <button class="btn-invest">Escolher</button>
+            </div>
+          </div>
+
+          <!-- LCI -->
+          <div class="product-card">
+            <div class="product-top">
+              <div>
+                <p class="product-name">LCI 92% CDI</p>
+                <p class="product-issuer">Banco BTG · Isento de IR</p>
+              </div>
+              <div class="product-rate">
+                <p class="product-rate-value">13,8%</p>
+                <p class="product-rate-label">a.a. líquido</p>
+              </div>
+            </div>
+            <div class="product-meta">
+              <span class="meta-tag">Venc. 12 meses</span>
+              <span class="meta-tag">FGC até R$250k</span>
+              <span class="meta-tag">Isento IR</span>
+            </div>
+            <div class="product-cta">
+              <p class="product-min">A partir de <strong>R$ 1.000</strong></p>
+              <button class="btn-invest">Escolher</button>
+            </div>
+          </div>
+
+        </div><!-- /products-list -->
+
+      </div><!-- /screen-content -->
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="nav-tab-label">Home</span>
+        </div>
+        <div class="nav-tab active">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span class="nav-tab-label">Investir</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span class="nav-tab-label">Carteira</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+          </svg>
+          <span class="nav-tab-label">Perfil</span>
+        </div>
+      </div>
+
+      <!-- PA watermark -->
+      <div class="pa-watermark">
+        <span class="pa-logo-text">
+          <span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span>
+        </span>
+      </div>
+
+    </div><!-- /device -->
+  </div>
+
+
+  <!-- ======================================================
+       TELA 3 — Confirmação da 1ª aplicação
+       Input de valor com sugestões rápidas + projeção de
+       rendimento em 3 horizontes. CTA de confirmação final.
+       Dados mockados: ticket médio real de Mar/2026 = R$235.
+  ======================================================= -->
+
+  <div>
+    <p class="screen-label">Tela 3 — Confirmação da 1ª Aplicação</p>
+    <div class="device">
+
+      <!-- Status bar -->
+      <div class="status-bar light">
+        <span class="status-time">9:45</span>
+        <div class="status-icons">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <rect x="0" y="8" width="3" height="4" rx="1" fill="#141414"/>
+            <rect x="4" y="5" width="3" height="7" rx="1" fill="#141414"/>
+            <rect x="8" y="2" width="3" height="10" rx="1" fill="#141414"/>
+            <rect x="12" y="0" width="3" height="12" rx="1" fill="#141414" opacity=".35"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#141414"/>
+            <path d="M4.5 6.8A4.95 4.95 0 0 1 8 5.5c1.38 0 2.62.56 3.5 1.46" stroke="#141414" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M1.5 3.8A8.5 8.5 0 0 1 8 1.5c2.35 0 4.47.95 6 2.48" stroke="#141414" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+            <rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="#141414" stroke-opacity=".35"/>
+            <rect x="2" y="2" width="15" height="8" rx="1.5" fill="#141414"/>
+            <path d="M22 4.5v3a1.5 1.5 0 0 0 0-3Z" fill="#141414"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nav header -->
+      <div class="nav-header">
+        <div class="nav-back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </div>
+        <span class="nav-title">CDB DI 115% · Banco Inter</span>
+        <div class="nav-action"></div>
+      </div>
+
+      <div class="screen-content">
+
+        <!-- Resumo do produto selecionado -->
+        <div class="confirm-product-summary">
+          <div class="confirm-product-info">
+            <p class="confirm-product-name">CDB DI 115%</p>
+            <p class="confirm-product-detail">Banco Inter · Liquidez diária · FGC</p>
+          </div>
+          <div class="confirm-rate-badge">
+            <span class="confirm-rate-value">17,3%</span>
+            <span class="confirm-rate-label">a.a. bruto</span>
+          </div>
+        </div>
+
+        <!-- Input de valor -->
+        <div class="input-section">
+          <label class="input-label">Quanto você quer investir?</label>
+          <div class="input-value active">
+            <span class="input-currency">R$</span>
+            <span class="input-amount">235,00</span>
+          </div>
+          <p class="input-hint">Mínimo: R$ 100,00 · Ticket médio dos usuários: R$ 235</p>
+        </div>
+
+        <!-- Pills de valor rápido -->
+        <div class="quick-amounts">
+          <div class="quick-pill">R$100</div>
+          <div class="quick-pill active">R$235</div>
+          <div class="quick-pill">R$500</div>
+          <div class="quick-pill">R$1k</div>
+        </div>
+
+        <!-- Projeção de rendimento -->
+        <div class="projection-card">
+          <div class="projection-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+            <span class="projection-title">Projeção de rendimento</span>
+          </div>
+          <div class="projection-rows">
+            <div class="projection-row">
+              <span class="projection-period">Em 3 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 242,80</span>
+                <span class="projection-gain">+R$ 7,80</span>
+              </div>
+            </div>
+            <div class="projection-divider"></div>
+            <div class="projection-row">
+              <span class="projection-period">Em 6 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 251,05</span>
+                <span class="projection-gain">+R$ 16,05</span>
+              </div>
+            </div>
+            <div class="projection-divider"></div>
+            <div class="projection-row">
+              <span class="projection-period">Em 12 meses</span>
+              <div class="projection-amount">
+                <span class="projection-value">R$ 275,61</span>
+                <span class="projection-gain">+R$ 40,61</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p class="disclaimer-text">Valores estimados antes do IR. Renda variável não é garantia de rendimento futuro. Operação coberta pelo FGC até R$ 250 mil por CPF por instituição.</p>
+        </div>
+
+      </div><!-- /screen-content -->
+
+      <!-- Rodapé com CTA + steps -->
+      <div class="screen-footer">
+        <div class="progress-steps">
+          <div class="step-dot"></div>
+          <div class="step-dot active"></div>
+        </div>
+        <button class="btn-primary-full">Investir agora</button>
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="nav-tab-label">Home</span>
+        </div>
+        <div class="nav-tab active">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span class="nav-tab-label">Investir</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span class="nav-tab-label">Carteira</span>
+        </div>
+        <div class="nav-tab">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+          </svg>
+          <span class="nav-tab-label">Perfil</span>
+        </div>
+      </div>
+
+      <!-- PA watermark -->
+      <div class="pa-watermark">
+        <span class="pa-logo-text">
+          <span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span>
+        </span>
+      </div>
+
+    </div><!-- /device -->
+  </div>
+
+
+  <!-- Rodapé obrigatório Product Arena -->
+  <div class="proto-footer">
+    <div class="pa-logo-text" style="font-size:15px">
+      <span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span>
+    </div>
+    <p class="proto-footer-sub">Protótipo ArenaCash — Jornada de 1ª Aplicação Guiada · Q2 2026<br/>Empresa fictícia criada pela Product Arena para fins de treinamento.</p>
+  </div>
+
+</div><!-- /proto-page -->
+
+  <script src="script.js"></script>
+</body>
+</html>
