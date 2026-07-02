@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protótipo — KYC: Menos Fricção, Mais Ativação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="proto-header">
+  <span class="proto-eyebrow">Iniciativa #4 — Onboarding &amp; Ativação</span>
+  <h1 class="proto-title">KYC: Menos Fricção, Mais Ativação</h1>
+  <p class="proto-subtitle">Protótipo clicável das 3 telas principais do novo fluxo de verificação de identidade. Meta: reduzir o drop-off de 31% para 15%.</p>
+</header>
+
+<main class="proto-app">
+  <div class="app-shell">
+
+    <div class="screen-caption">
+      <span class="screen-number" id="screenNumber">Tela 1 de 3</span>
+      <h2 id="screenTitle">Preparo</h2>
+      <p id="screenDesc">Passo novo do funil: aparece antes de abrir a câmera, com um checklist rápido para evitar as falhas mais comuns na verificação.</p>
+    </div>
+
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"></div>
+
+        <!-- ===================== TELA 1 — PREPARO ===================== -->
+        <div class="screen-content" data-screen="1" id="screen-1">
+
+          <div class="app-topbar">
+            <div class="icon-btn-spacer"></div>
+            <span class="step-label">Passo 1 de 3</span>
+            <div class="icon-btn-spacer"></div>
+          </div>
+
+          <h3 class="screen-heading">Vamos verificar sua identidade</h3>
+          <p class="screen-body">Leva menos de 1 minuto. Separe seu documento e escolha um lugar bem iluminado.</p>
+
+          <form id="prepForm" novalidate>
+            <div class="checklist-card" id="checklist">
+              <button type="button" class="checklist-item" data-check="luz" aria-pressed="false">
+                <span class="check-dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <span>Ambiente bem iluminado</span>
+              </button>
+              <button type="button" class="checklist-item" data-check="documento" aria-pressed="false">
+                <span class="check-dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <span>Documento em mãos (RG, CNH ou CTPS)</span>
+              </button>
+              <button type="button" class="checklist-item" data-check="acessorios" aria-pressed="false">
+                <span class="check-dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <span>Sem óculos escuros, boné ou máscara</span>
+              </button>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="docType">Tipo de documento</label>
+              <select class="select-input" id="docType" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="rg">RG</option>
+                <option value="cnh">CNH</option>
+                <option value="ctps">CTPS</option>
+              </select>
+            </div>
+
+            <p class="field-error" id="prepError" hidden></p>
+          </form>
+
+          <div class="trust-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Mais de 6 mil pessoas verificaram a identidade este mês</span>
+          </div>
+
+          <div class="spacer"></div>
+
+          <button class="btn btn-primary" type="submit" form="prepForm" id="btnStartVerification">Começar verificação</button>
+          <button class="btn btn-tertiary" type="button" id="btnHelp">Preciso de ajuda</button>
+
+          <div class="pa-footer">
+            <span class="pa-mark"><span>PRODUCT</span> ARENA</span>
+          </div>
+
+        </div>
+
+        <!-- ===================== TELA 2 — CAPTURA ===================== -->
+        <div class="screen-content is-hidden" data-screen="2" id="screen-2">
+
+          <div class="app-topbar">
+            <button class="icon-btn" type="button" id="backTo1" aria-label="Voltar para o preparo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="step-label">Passo 2 de 3</span>
+            <div class="icon-btn-spacer"></div>
+          </div>
+
+          <h3 class="screen-heading">Posicione seu rosto no círculo</h3>
+          <p class="screen-body">Olhe para a câmera e fique parado por alguns segundos.</p>
+
+          <div class="progress-dots">
+            <div class="dot done"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+          </div>
+
+          <div class="camera-frame">
+            <div class="status-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Boa iluminação
+            </div>
+            <div class="camera-guide">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="camera-hint" id="cameraHint">Centralize o rosto e mantenha distância do documento</div>
+          </div>
+
+          <button type="button" class="fallback-link" id="btnFallback">Está com dificuldade? Enviar documento manualmente</button>
+
+          <div class="spacer"></div>
+
+          <button class="btn btn-primary" type="button" id="btnCapture">Capturar foto</button>
+
+          <div class="pa-footer">
+            <span class="pa-mark"><span>PRODUCT</span> ARENA</span>
+          </div>
+
+        </div>
+
+        <!-- ===================== TELA 3 — RESULTADO ===================== -->
+        <div class="screen-content is-hidden" data-screen="3" id="screen-3" style="align-items:center; text-align:center;">
+
+          <div class="app-topbar">
+            <button class="icon-btn" type="button" id="backTo2" aria-label="Voltar para a captura">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="step-label">Verificação concluída</span>
+            <div class="icon-btn-spacer"></div>
+          </div>
+
+          <div class="result-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+
+          <h3 class="screen-heading">Verificado em 40 segundos</h3>
+          <p class="screen-body">Sua conta está liberada. Você já pode começar a investir.</p>
+
+          <div class="suggestion-card">
+            <div class="label">Sugestão para começar</div>
+            <div class="value">R$ 235,00</div>
+            <div class="footnote">Ticket médio da primeira aplicação este mês</div>
+          </div>
+
+          <div class="spacer"></div>
+
+          <button class="btn btn-primary" type="button" id="btnInvest">Começar a investir</button>
+          <button class="btn btn-tertiary" type="button" id="btnProfile">Ver meu perfil</button>
+
+          <div class="pa-footer">
+            <span class="pa-mark"><span>PRODUCT</span> ARENA</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <button type="button" class="restart-link" id="btnRestart">Reiniciar protótipo</button>
+</main>
+
+<!-- ===================== MODAL — AJUDA ===================== -->
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <h3 id="helpModalTitle">Precisa de ajuda?</h3>
+    <p>Fale com o nosso suporte pelo chat do app ou envie um e-mail para suporte@arenacash.com.br. Respondemos em até 1 dia útil.</p>
+    <button class="btn btn-primary" type="button" id="closeHelpModal">Entendi</button>
+  </div>
+</div>
+
+<!-- ===================== MODAL — ENVIO MANUAL ===================== -->
+<div class="modal-backdrop" id="fallbackModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fallbackModalTitle">
+    <h3 id="fallbackModalTitle">Enviar documento manualmente</h3>
+    <form id="fallbackForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="fbName">Nome completo</label>
+        <input class="text-input" type="text" id="fbName" placeholder="Como no documento">
+      </div>
+      <div class="field" style="margin-bottom: var(--space-2);">
+        <label class="field-label" for="fbDoc">Número do documento</label>
+        <input class="text-input" type="text" id="fbDoc" placeholder="Somente números">
+      </div>
+      <p class="field-error" id="fallbackError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="cancelFallback">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>

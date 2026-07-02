@@ -1,0 +1,673 @@
+/* ArenaCash Design System — tokens */
+:root {
+  /* cores primárias */
+  --brand-red: #FF494C;
+  --brand-red-hover: #E63B3E;
+  --brand-red-press: #C8282B;
+  --brand-black: #0A0A0A;
+  --brand-white: #FFFFFF;
+
+  /* superfícies */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F9F9F9;
+  --surface-tertiary: #F2F2F2;
+  --surface-dark: #0A0A0A;
+
+  /* semânticas */
+  --success: #1FA05B;
+  --error: #D93434;
+  --warning: #E08A1E;
+  --info: #2870E0;
+
+  /* neutras */
+  --neutral-900: #141414;
+  --neutral-700: #333333;
+  --neutral-500: #7A7A7A;
+  --neutral-300: #D1D1D1;
+  --neutral-100: #F2F2F2;
+
+  /* espaçamento (múltiplos de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* raios */
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* tipografia */
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--neutral-100);
+  font-family: var(--font-body);
+  color: var(--neutral-900);
+}
+
+/* ---------- Página do protótipo (moldura de apresentação) ---------- */
+
+.proto-header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  text-align: center;
+}
+
+.proto-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin-bottom: var(--space-4);
+}
+
+.proto-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-4);
+  color: var(--brand-black);
+}
+
+.proto-subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--neutral-700);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.proto-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-6) var(--space-16);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.screen-caption {
+  max-width: 375px;
+  width: 100%;
+}
+
+.screen-caption .screen-number {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+}
+
+.screen-caption h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--brand-black);
+}
+
+.screen-caption p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--neutral-700);
+  margin: 0;
+}
+
+/* ---------- Moldura de telefone ---------- */
+
+.phone-frame {
+  width: 375px;
+  max-width: 100%;
+  height: 780px;
+  background: var(--brand-black);
+  border-radius: 44px;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(10, 10, 10, 0.18);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--surface-primary);
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.status-bar {
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.screen-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-6) var(--space-6);
+  overflow: hidden auto;
+}
+
+.screen-content.is-hidden {
+  display: none;
+}
+
+/* ---------- Cabeçalho de tela (topo, dentro do app) ---------- */
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0 var(--space-4);
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-900);
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.icon-btn-spacer {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+}
+
+/* ---------- Tipografia de tela ---------- */
+
+.screen-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--brand-black);
+  margin: var(--space-2) 0 var(--space-2);
+}
+
+.screen-body {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+  margin: 0 0 var(--space-6);
+}
+
+/* ---------- Checklist (tela 1) ---------- */
+
+.checklist-card {
+  background: var(--surface-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.checklist-item .check-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--neutral-300);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.checklist-item.checked .check-dot {
+  background: rgba(31, 160, 91, 0.12);
+  border-color: transparent;
+  color: var(--success);
+}
+
+.checklist-item span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--neutral-700);
+  transition: color 150ms ease;
+}
+
+.checklist-item.checked span {
+  color: var(--neutral-900);
+}
+
+.trust-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-bottom: var(--space-6);
+}
+
+.trust-note svg {
+  color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+/* ---------- Formulário (tela 1 e modal de fallback) ---------- */
+
+.field {
+  margin-bottom: var(--space-5);
+  text-align: left;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--neutral-700);
+  margin-bottom: var(--space-2);
+}
+
+.select-input,
+.text-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-4);
+  background: var(--surface-tertiary);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.select-input:focus,
+.text-input:focus {
+  outline: none;
+  border-color: var(--brand-red);
+}
+
+.select-input.input-error,
+.text-input.input-error {
+  border-color: var(--error);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--error);
+  margin: calc(-1 * var(--space-3)) 0 var(--space-4);
+  text-align: left;
+}
+
+/* ---------- Câmera (tela 2) ---------- */
+
+.camera-frame {
+  position: relative;
+  background: var(--surface-dark);
+  border-radius: var(--radius-lg);
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  flex-shrink: 0;
+}
+
+.camera-guide {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.camera-hint {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--brand-white);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  width: 80%;
+}
+
+.status-pill {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.progress-dots {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  flex-shrink: 0;
+}
+
+.progress-dots .dot {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-300);
+  flex: 1;
+  transition: background 150ms ease;
+}
+
+.progress-dots .dot.done,
+.progress-dots .dot.active {
+  background: var(--brand-red);
+}
+
+.fallback-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-red);
+  margin-bottom: var(--space-5);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---------- Resultado (tela 3) ---------- */
+
+.result-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(31, 160, 91, 0.12);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-6) 0 var(--space-5);
+}
+
+.suggestion-card {
+  width: 100%;
+  background: var(--surface-primary);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin: var(--space-2) 0 var(--space-8);
+  text-align: left;
+}
+
+.suggestion-card .label {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-bottom: var(--space-1);
+}
+
+.suggestion-card .value {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--brand-black);
+}
+
+.suggestion-card .footnote {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: var(--space-1);
+}
+
+/* ---------- Botões ---------- */
+
+.spacer {
+  flex: 1;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--brand-red);
+  color: var(--brand-white);
+  box-shadow: 0 8px 24px rgba(255, 73, 76, 0.25);
+  margin-bottom: var(--space-3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-red-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--brand-red-press);
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--neutral-300);
+  color: var(--neutral-900);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-secondary);
+}
+
+.btn-tertiary {
+  background: transparent;
+  color: var(--brand-red);
+  height: auto;
+  font-size: 14px;
+  padding: var(--space-1) 0;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+/* ---------- Rodapé — assinatura Product Arena ---------- */
+
+.pa-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: var(--space-4);
+  flex-shrink: 0;
+}
+
+.pa-footer .pa-mark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.pa-footer .pa-mark span {
+  color: var(--brand-red);
+}
+
+/* ---------- Reiniciar protótipo ---------- */
+
+.restart-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-500);
+  cursor: pointer;
+  text-align: center;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.restart-link:hover {
+  color: var(--brand-red);
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  z-index: 50;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background: var(--surface-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+}
+
+.modal-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 var(--space-3);
+  color: var(--brand-black);
+}
+
+.modal-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+  margin: 0 0 var(--space-5);
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.modal-actions .btn {
+  width: auto;
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-8);
+  transform: translate(-50%, 12px);
+  background: var(--brand-black);
+  color: var(--brand-white);
+  font-size: 13px;
+  font-weight: 500;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  max-width: 320px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+  z-index: 60;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
